@@ -1,0 +1,79 @@
+{% extends "tickets/base.html" %}
+{% block content %}
+  <h2>Заявка #{{ ticket.id }}</h2>
+
+  <div class="card">
+    <div><b>{{ ticket.title }}</b></div>
+    <div class="muted">Статус: {{ ticket.get_status_display }} | Приоритет: {{ ticket.get_priority_display }} | Категория: {{ ticket.category }}</div>
+    <div class="muted">Автор: {{ ticket.author.username }} {% if ticket.assignee %}| Исполнитель: {{ ticket.assignee.username }}{% endif %}</div>
+    <p style="margin-top:10px;">{{ ticket.description }}</p>
+  </div>
+
+  {% if role == "admin" %}
+    <div class="card">
+      <h3>Назначить исполнителя</h3>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action_type" value="assign_assignee" />
+        <select name="assignee_id">
+          {% for u in all_users %}
+            <option value="{{ u.id }}" {% if ticket.assignee and ticket.assignee.id == u.id %}selected{% endif %}>
+              {{ u.username }}
+            </option>
+          {% endfor %}
+        </select>
+        <button class="btn" type="submit" style="margin-left:10px;">Назначить</button>
+      </form>
+    </div>
+  {% endif %}
+
+  {% if role == "admin" or role == "assignee" %}
+    <div class="card">
+      <h3>Сменить статус</h3>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action_type" value="change_status" />
+        <select name="new_status">
+          {% for key, name in status_choices %}
+            <option value="{{ key }}" {% if ticket.status == key %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn" type="submit" style="margin-left:10px;">Сохранить</button>
+      </form>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <h3>Комментарии</h3>
+
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action_type" value="add_comment" />
+      {{ comment_form.text }}
+      <div style="margin-top:10px;">
+        <button class="btn" type="submit">Добавить</button>
+      </div>
+    </form>
+
+    <hr style="margin:14px 0;">
+    {% for c in comments %}
+      <div style="margin-bottom:10px;">
+        <div class="muted">{{ c.created_at }} — <b>{{ c.user.username }}</b></div>
+        <div>{{ c.text }}</div>
+      </div>
+    {% empty %}
+      <div class="muted">Комментариев пока нет.</div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h3>История действий (AuditLog)</h3>
+    {% for a in audit_logs %}
+      <div class="muted">{{ a.created_at }} — {{ a.user.username }}: {{ a.action }}</div>
+    {% empty %}
+      <div class="muted">История пока пустая.</div>
+    {% endfor %}
+  </div>
+  
+{% endblock %}
+

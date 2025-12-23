@@ -1,0 +1,39 @@
+{% extends "tickets/base.html" %}
+{% block content %}
+  <h2>Список заявок</h2>
+
+  <form method="get" class="card">
+    <div class="row">
+      <div style="flex:1; min-width:260px;">
+        <label>Поиск</label>
+        <input name="q" value="{{ q }}" placeholder="Тема/описание/категория">
+      </div>
+
+      <div style="width:260px;">
+        <label>Статус</label>
+        <select name="status">
+          <option value="">Все</option>
+          {% for key, name in status_choices %}
+            <option value="{{ key }}" {% if status == key %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn" type="submit">Применить</button>
+    </div>
+  </form>
+
+  {% for t in tickets %}
+    <div class="card">
+      <div><b>#{{ t.id }} — {{ t.title }}</b></div>
+      <div class="muted">Категория: {{ t.category }} | Приоритет: {{ t.get_priority_display }} | Статус: {{ t.get_status_display }}</div>
+      <div class="muted">Автор: {{ t.author.username }} {% if t.assignee %}| Исполнитель: {{ t.assignee.username }}{% endif %}</div>
+      <div style="margin-top:10px;">
+        <a class="btn" href="{% url 'ticket_detail' t.id %}">Открыть</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>Пока заявок нет.</p>
+  {% endfor %}
+{% endblock %}

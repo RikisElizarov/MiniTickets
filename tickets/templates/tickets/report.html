@@ -1,0 +1,40 @@
+{% extends "tickets/base.html" %}
+{% block content %}
+  <h2>Отчёт по заявкам</h2>
+
+  <div class="card">
+    <h3>Количество заявок по статусам</h3>
+    <table border="1" cellpadding="8" cellspacing="0">
+      <tr>
+        <th>Статус</th>
+        <th>Количество</th>
+      </tr>
+      {% for row in by_status %}
+        <tr>
+          <td>{{ row.status_name }}</td>
+          <td>{{ row.cnt }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="2">Нет данных</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Количество заявок по категориям</h3>
+    <table border="1" cellpadding="8" cellspacing="0">
+      <tr>
+        <th>Категория</th>
+        <th>Количество</th>
+      </tr>
+      {% for row in by_category %}
+        <tr>
+          <td>{{ row.category }}</td>
+          <td>{{ row.cnt }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="2">Нет данных</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

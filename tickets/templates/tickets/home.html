@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MiniTickets</title>
+</head>
+<body>
+  <h1>MiniTickets</h1>
+  <p>Вы вошли. Ваша роль: <b>{{ role }}</b></p>
+
+  <ul>
+    <li><a href="{% url 'admin_only' %}">Страница только для администратора</a></li>
+    <li><a href="{% url 'assignee_only' %}">Страница только для исполнителя</a></li>
+  </ul>
+
+  <form method="post" action="/accounts/logout/">
+    {% csrf_token %}
+    <button type="submit">Выйти</button>
+  </form>
+</body>
+</html>

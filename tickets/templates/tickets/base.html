@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MiniTickets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    header { display: flex; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    nav a { margin-right: 12px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .muted { color: #666; font-size: 14px; }
+    .btn { padding: 8px 12px; border: 1px solid #333; background: white; border-radius: 8px; cursor: pointer; }
+    input, textarea, select { padding: 8px; width: 100%; max-width: 520px; }
+    label { font-weight: 700; display:block; margin-top:10px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <b>MiniTickets</b>
+      <div class="muted">Роль: {{ role }}</div>
+    </div>
+
+    <nav>
+      <a href="{% url 'ticket_list' %}">Заявки</a>
+
+  {% if role != "assignee" %}
+    <a href="{% url 'ticket_create' %}">Создать</a>
+  {% endif %}
+
+  <a href="/admin/">Админка</a>
+
+  {% if role == "admin" %}
+    <a href="{% url 'report' %}">Отчёт</a>
+  {% endif %}
+
+    </nav>
+
+    <form method="post" action="/accounts/logout/">
+      {% csrf_token %}
+      <button class="btn" type="submit">Выйти</button>
+    </form>
+  </header>
+
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

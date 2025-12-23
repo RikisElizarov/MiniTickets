@@ -1,0 +1,27 @@
+{% extends "tickets/base.html" %}
+{% block content %}
+  <h2>Создать заявку</h2>
+
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      <label>Тема</label>
+      {{ form.title }}
+
+      <label>Описание</label>
+      {{ form.description }}
+
+      <label>Категория</label>
+      {{ form.category }}
+
+      <label>Приоритет</label>
+      {{ form.priority }}
+
+      <div style="margin-top:12px;">
+        <button class="btn" type="submit">Создать</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
